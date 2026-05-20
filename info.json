@@ -1,0 +1,10 @@
+{
+	"name": "lost-technology",
+	"version": "0.0.1",
+	"title": "Lost Technology",
+	"author": "Chesapeake [moth.monster]",
+	"factorio_version": "2.0",
+	"dependencies": ["base >= 2.0", "space-age", "? fulgoran-sludge"],
+	"description": "What, you think you can just pull old alien trash out of the ground and use it immediately?",
+	"contact": "hello@moth.monster"
+}
