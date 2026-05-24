@@ -7,13 +7,40 @@ function recyclingIcon(path)
 		{
 			icon = path,
 			icon_size = 64,
-			scale = .3
+			scale = .4
 		},
 		{
 			icon = "__quality__/graphics/icons/recycling-top.png",
 			icon_size = 64
 		}
 	}
+end
+
+function smeltingIcon(ingredientPath, resultPath)
+	icons = {
+		{
+			icon = ingredientPath,
+			icon_size = 64,
+			scale = .4,
+			shift = {-6, -6},
+			draw_background = true
+		},
+		{
+			icon = resultPath,
+			icon_size = 64,
+			scale = .4,
+			shift = {6, 6},
+			draw_background = true
+		},
+		{
+			icon = "__base__/graphics/icons/signal/signal-fire.png",
+			icon_size = 64,
+			scale = .3,
+			shift = {-10,8},
+			draw_background = true
+		}
+	}
+	return icons
 end
 
 -- replaces circuits
@@ -24,7 +51,7 @@ local core = {
 	icon_size = 64,
 	stack_size = 200,
 	subgroup = "fulgora-processes",
-	order = "a[scrap]-b[core]",
+	order = "a[scrap]-c[core]",
 	spoil_result = "lost-ai-core-dead",
 	spoil_ticks = 18000,
 	hidden = true
@@ -33,7 +60,7 @@ local deadCore = {
 	type = "item",
 	name = "lost-ai-core-dead",
 	icon = "__lost-technology__/icons/part-electronic-ai-core-dead.png",
-	order = "a[scrap]-b[core]",
+	order = "a[scrap]-d[core]",
 	icon_size = 64,
 	stack_size = 200,
 	subgroup = "fulgora-processes"
@@ -47,7 +74,7 @@ local iron = {
 	icon_size = 64,
 	stack_size = 100,
 	subgroup = "fulgora-processes",
-	order = "a[scrap]-c[iron]",
+	order = "a[scrap]-d[iron]",
 	pictures = {
 		{filename = "__lost-technology__/icons/scrap-metal-iron-1.png", size = 64, scale = 0.5, mipmap_count = 4},
 		{filename = "__lost-technology__/icons/scrap-metal-iron-2.png", size = 64, scale = 0.5, mipmap_count = 4},
@@ -62,12 +89,15 @@ local cable = {
 	icon_size = 64,
 	stack_size = 200,
 	subgroup = "fulgora-processes",
-	order = "a[scrap]-c[cable]",
+	order = "a[scrap]-d[cable]",
 	pictures = {
 		{filename = "__lost-technology__/icons/part-cable-solder-1.png", size = 64, scale = 0.5, mipmap_count = 4},
 		{filename = "__lost-technology__/icons/part-cable-solder-2.png", size = 64, scale = 0.5, mipmap_count = 4},
 		{filename = "__lost-technology__/icons/part-cable-solder-3.png", size = 64, scale = 0.5, mipmap_count = 4}
-	}
+	},
+	fuel_value = "2MJ",
+	fuel_category = "chemical",
+	burnt_result = "lost-scrap-copper"
 }
 -- replaces battery
 local battery = {
@@ -77,10 +107,25 @@ local battery = {
 	icon_size = 64,
 	stack_size = 200,
 	subgroup = "fulgora-processes",
-	order = "a[scrap]-c[battery]",
+	order = "a[scrap]-d[battery]",
 	pictures = {
 		{filename = "__lost-technology__/icons/part-electronic-transformer-1.png", size = 64, scale = 0.5, mipmap_count = 4},
 		{filename = "__lost-technology__/icons/part-electronic-transformer-2.png", size = 64, scale = 0.5, mipmap_count = 4}
+	}
+}
+
+local copper = {
+	type = "item",
+	name = "lost-scrap-copper",
+	icon = "__lost-technology__/icons/scrap-metal-copper-2.png",
+	icon_size = 64,
+	stack_size = 200,
+	subgroup = "fulgora-processes",
+	order = "a[scrap]-d[copper]",
+	pictures = {
+		{filename = "__lost-technology__/icons/scrap-metal-copper-1.png", size = 64, scale = 0.5, mipmap_count = 4},
+		{filename = "__lost-technology__/icons/scrap-metal-copper-2.png", size = 64, scale = 0.5, mipmap_count = 4},
+		{filename = "__lost-technology__/icons/scrap-metal-copper-3.png", size = 64, scale = 0.5, mipmap_count = 4}
 	}
 }
 
@@ -89,7 +134,7 @@ local coreRecycling = {
 	name = "lost-ai-core-recycling",
 	category = "recycling",
 	subgroup = "fulgora-processes",
-	order = "a[trash]-b[core]",
+	order = "a[trash]-c[core]",
 	icons = recyclingIcon("__lost-technology__/icons/part-electronic-ai-core.png"),
 	ingredients = {{type = "item", name = "lost-ai-core", amount = 1}},
 	results = {
@@ -107,7 +152,7 @@ local deadCoreRecycling = {
 	name = "lost-ai-core-dead-recycling",
 	category = "recycling",
 	subgroup = "fulgora-processes",
-	order = "a[trash]-b[core]",
+	order = "a[trash]-d[core]",
 	icons = recyclingIcon("__lost-technology__/icons/part-electronic-ai-core-dead.png"),
 	ingredients = {{type = "item", name = "lost-ai-core-dead", amount = 1}},
 	results = {
@@ -124,7 +169,7 @@ local ironRecycling = {
 	name = "lost-scrap-iron-recycling",
 	category = "recycling",
 	subgroup = "fulgora-processes",
-	order = "a[trash]-c[iron]",
+	order = "a[trash]-d[iron]",
 	icons = recyclingIcon("__lost-technology__/icons/scrap-metal-iron-3.png"),
 	ingredients = {{type = "item", name = "lost-scrap-iron", amount = 1}},
 	results = {
@@ -141,7 +186,7 @@ local cableRecycling = {
 	name = "lost-scrap-cable-recycling",
 	category = "recycling",
 	subgroup = "fulgora-processes",
-	order = "a[trash]-c[cable]",
+	order = "a[trash]-d[cable]",
 	icons = recyclingIcon("__lost-technology__/icons/part-cable-solder-2.png"),
 	ingredients = {{type = "item", name = "lost-scrap-cable", amount = 1}},
 	results = {
@@ -155,9 +200,9 @@ local cableRecycling = {
 local batteryRecycling = {
 	type = "recipe",
 	name = "lost-scrap-battery-recycling",
-	category = "recycling",
+	category = "recycling-or-hand-crafting",
 	subgroup = "fulgora-processes",
-	order = "a[trash]-c[battery]",
+	order = "a[trash]-d[battery]",
 	icons = recyclingIcon("__lost-technology__/icons/part-electronic-transformer-1.png"),
 	ingredients = {{type = "item", name = "lost-scrap-battery", amount = 1}},
 	results = {
@@ -165,6 +210,52 @@ local batteryRecycling = {
 		{type = "item", name = "iron-plate", amount = 1, probability = 0.4},
 		{type = "item", name = "battery", amount = 1, probability = 0.05}
 	},
+	enabled = false
+}
+
+local earlyIronRecycling = {
+	type = "recipe",
+	name = "lost-scrap-iron-recycling-early",
+	category = "smelting",
+	subgroup = "fulgora-processes",
+	order = "a[trash]-b[iron]",
+	icons = smeltingIcon("__lost-technology__/icons/scrap-metal-iron-3.png", "__base__/graphics/icons/iron-plate.png"),
+	ingredients = {{type = "item", name = "lost-scrap-iron", amount = 1}},
+	results = {
+		{type = "item", name = "iron-plate", amount = 1, probability = 0.5},
+		{type = "item", name = "steel-plate", amount = 1, probability = 0.05}
+	},
+	energy_required = 2,
+	enabled = false
+}
+
+local earlyCableRecycling = {
+	type = "recipe",
+	name = "lost-scrap-cable-recycling-early",
+	category = "smelting",
+	subgroup = "fulgora-processes",
+	order = "a[trash]-b[cable]",
+	icons = smeltingIcon("__lost-technology__/icons/part-cable-solder-2.png",  "__base__/graphics/icons/copper-cable.png"),
+	ingredients = {{type = "item", name = "lost-scrap-cable", amount = 1}},
+	results = {
+		{type = "item", name = "copper-cable", amount = 1, probability = 0.5}
+	},
+	energy_required = 2,
+	enabled = false
+}
+
+local copperSmelting = {
+	type = "recipe",
+	name = "lost-scrap-copper-recycling-early",
+	category = "smelting",
+	subgroup = "fulgora-processes",
+	order = "a[trash]-b[copper]",
+		icons = smeltingIcon("__lost-technology__/icons/scrap-metal-copper-2.png",  "__base__/graphics/icons/copper-plate.png"),
+	ingredients = {{type = "item", name = "lost-scrap-copper", amount = 1}},
+	results = {
+		{type = "item", name = "copper-plate", amount = 1, probability = 0.5}
+	},
+	energy_required = 2,
 	enabled = false
 }
 
@@ -185,6 +276,26 @@ table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-ai-core-d
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-iron-recycling"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-cable-recycling"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-battery-recycling"})
+table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-cable-recycling-early"})
+table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-iron-recycling-early"})
+table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-copper-recycling-early"})
+
+-- monkeypatch furnaces to work with the stuff i added
+for _, furnace in pairs(data.raw["furnace"]) do
+	if (furnace.result_inventory_size <= 2) then
+		furnace.result_inventory_size = 2
+	end
+	if (furnace.energy_source.burnt_inventory_size == nil) then
+		furnace.energy_source.burnt_inventory_size = 1
+	end
+end
+
+
 
 data.raw["recipe"]["scrap-recycling"].results = newScrapRecyclingResults
-data.extend{core, deadCore, iron, cable, battery, coreRecycling, deadCoreRecycling, ironRecycling, cableRecycling, batteryRecycling}
+data.extend{core, deadCore, iron, cable, battery, coreRecycling, deadCoreRecycling, ironRecycling, cableRecycling, batteryRecycling, earlyCableRecycling, earlyIronRecycling, copper, copperSmelting}
+
+
+if mods["any-planet-start"] then
+	APS.add_planet{name = "fulgora", filename = "__lost-technology__/aps.lua", technology = "planet-discovery-fulgora"}
+end

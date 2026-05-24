@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.2
+  Features:
+    - Support for starting on Fulgora via Any Planet Start
+      Fulgoran cable can now be used as fuel for burner machines. Doing so produces copper slag.
+      Fulgoran batteries can now be recycled by hand.
+      Fulgoran metal and cable can be smelted as well as recycled.
+  Locale:
+    - Items are now "Fulgoran" to match vanilla naming convention of Fulgoran ruins.
+---------------------------------------------------------------------------------------------------
 Version: 0.0.1
   Features:
     - Initial release.
