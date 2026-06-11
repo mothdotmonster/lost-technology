@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.3
+  Features:
+    - Fulgoran cores can now be used to craft Spidertrons, replacing fish.
+    - Copper slag can now be recycled, not just smelted.
+  Balancing:
+    - Copper slag now gives less copper when smelted.
+---------------------------------------------------------------------------------------------------
 Version: 0.0.2
   Features:
     - Support for starting on Fulgora via Any Planet Start

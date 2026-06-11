@@ -43,6 +43,26 @@ function smeltingIcon(ingredientPath, resultPath)
 	return icons
 end
 
+function iconWithIngredient(topPath, bottomPath)
+	icons = {
+		{
+			icon = bottomPath,
+			icon_size = 64,
+			scale = .5,
+			shift = {4, 4},
+			draw_background = true
+		},
+		{
+			icon = topPath,
+			icon_size = 64,
+			scale = .3,
+			shift = {-8, -8},
+			draw_background = true
+		}
+	}
+	return icons
+end
+
 -- replaces circuits
 local core = {
 	type = "item",
@@ -250,12 +270,28 @@ local copperSmelting = {
 	category = "smelting",
 	subgroup = "fulgora-processes",
 	order = "a[trash]-b[copper]",
-		icons = smeltingIcon("__lost-technology__/icons/scrap-metal-copper-2.png",  "__base__/graphics/icons/copper-plate.png"),
+	icons = smeltingIcon("__lost-technology__/icons/scrap-metal-copper-2.png",  "__base__/graphics/icons/copper-plate.png"),
 	ingredients = {{type = "item", name = "lost-scrap-copper", amount = 1}},
 	results = {
-		{type = "item", name = "copper-plate", amount = 1, probability = 0.5}
+		{type = "item", name = "copper-plate", amount = 1, probability = 0.2}
 	},
 	energy_required = 2,
+	enabled = false
+}
+
+local copperRecycling = {
+	type = "recipe",
+	name = "lost-scrap-copper-recycling",
+	category = "recycling",
+	subgroup = "fulgora-processes",
+	order = "a[trash]-d[copper]",
+	icons = recyclingIcon("__lost-technology__/icons/scrap-metal-copper-2.png"),
+	ingredients = {{type = "item", name = "lost-scrap-copper", amount = 1}},
+	results = {
+		{type = "item", name = "copper-cable", amount = 1, probability = 0.1},
+		{type = "item", name = "copper-plate", amount = 1, probability = 0.2}
+	},
+	energy_required = 0.5,
 	enabled = false
 }
 
@@ -270,12 +306,15 @@ local newScrapRecyclingResults = {
 	
 }
 
+data.raw["recipe"]["scrap-recycling"].results = newScrapRecyclingResults
+
 local recyclingEffects = data.raw["technology"]["recycling"].effects 
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-ai-core-recycling"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-ai-core-dead-recycling"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-iron-recycling"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-cable-recycling"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-battery-recycling"})
+table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-copper-recycling"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-cable-recycling-early"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-iron-recycling-early"})
 table.insert(recyclingEffects, {type = "unlock-recipe", recipe = "lost-scrap-copper-recycling-early"})
@@ -290,11 +329,42 @@ for _, furnace in pairs(data.raw["furnace"]) do
 	end
 end
 
+local altSpidertronRecipe = table.deepcopy(data.raw["recipe"]["spidertron"])
 
+altSpidertronRecipe.name = "lost-spidertron-with-core"
+altSpidertronRecipe.ingredients = {
+	{
+		amount = 4,
+		name = "exoskeleton-equipment",
+		type = "item"
+	},
+	{
+		amount = 2,
+		name = "fission-reactor-equipment",
+		type = "item"
+	},
+	{
+		amount = 1,
+		name = "rocket-turret",
+		type = "item"
+	},
+	{
+		amount = 2,
+		name = "radar",
+		type = "item"
+	},
+	{
+		amount = 1,
+		name = "lost-ai-core-dead",
+		type = "item"
+	}
+}
+altSpidertronRecipe.icons = iconWithIngredient("__lost-technology__/icons/part-electronic-ai-core-dead.png", "__base__/graphics/icons/spidertron.png")
 
-data.raw["recipe"]["scrap-recycling"].results = newScrapRecyclingResults
-data.extend{core, deadCore, iron, cable, battery, coreRecycling, deadCoreRecycling, ironRecycling, cableRecycling, batteryRecycling, earlyCableRecycling, earlyIronRecycling, copper, copperSmelting}
+local spidertronEffects = data.raw["technology"]["spidertron"].effects 
+table.insert(spidertronEffects, {type = "unlock-recipe", recipe = "lost-spidertron-with-core"})
 
+data.extend{core, deadCore, iron, cable, battery, coreRecycling, deadCoreRecycling, ironRecycling, cableRecycling, batteryRecycling, earlyCableRecycling, earlyIronRecycling, copper, copperSmelting, altSpidertronRecipe, copperRecycling}
 
 if mods["any-planet-start"] then
 	APS.add_planet{name = "fulgora", filename = "__lost-technology__/aps.lua", technology = "planet-discovery-fulgora"}
