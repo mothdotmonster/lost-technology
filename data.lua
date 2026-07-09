@@ -1,7 +1,7 @@
 function recyclingIcon(path)
 	return {
 		{
-			icon = "__quality__/graphics/icons/recycling.png",
+			icon = "__recycler__/graphics/icons/recycling.png",
 			icon_size = 64
 		},
 		{
@@ -10,7 +10,7 @@ function recyclingIcon(path)
 			scale = .4
 		},
 		{
-			icon = "__quality__/graphics/icons/recycling-top.png",
+			icon = "__recycler__/graphics/icons/recycling-top.png",
 			icon_size = 64
 		}
 	}
@@ -152,16 +152,16 @@ local copper = {
 local coreRecycling = {
 	type = "recipe",
 	name = "lost-ai-core-recycling",
-	category = "recycling",
+	categories = {"recycling"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-c[core]",
 	icons = recyclingIcon("__lost-technology__/icons/part-electronic-ai-core.png"),
 	ingredients = {{type = "item", name = "lost-ai-core", amount = 1}},
 	results = {
-		{type = "item", name = "lost-scrap-iron", amount = 1, probability = 0.5},
-		{type = "item", name = "lost-scrap-cable", amount = 1, probability = 0.5},
-		{type = "item", name = "uranium-fuel-cell", amount = 1, probability = 0.2},
-		{type = "item", name = "low-density-structure", amount = 1, probability = 0.05},
+		{type = "item", name = "lost-scrap-iron", amount = 1, independent_probability = 0.5},
+		{type = "item", name = "lost-scrap-cable", amount = 1, independent_probability = 0.5},
+		{type = "item", name = "uranium-fuel-cell", amount = 1, independent_probability = 0.2},
+		{type = "item", name = "low-density-structure", amount = 1, independent_probability = 0.05},
 	},
 	hidden = true,
 	enabled = false
@@ -170,16 +170,16 @@ local coreRecycling = {
 local deadCoreRecycling = {
 	type = "recipe",
 	name = "lost-ai-core-dead-recycling",
-	category = "recycling",
+	categories = {"recycling"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-d[core]",
 	icons = recyclingIcon("__lost-technology__/icons/part-electronic-ai-core-dead.png"),
 	ingredients = {{type = "item", name = "lost-ai-core-dead", amount = 1}},
 	results = {
-		{type = "item", name = "lost-scrap-iron", amount = 1, probability = 0.5},
-		{type = "item", name = "lost-scrap-cable", amount = 1, probability = 0.5},
-		{type = "item", name = "depleted-uranium-fuel-cell", amount = 1, probability = 0.2},
-		{type = "item", name = "low-density-structure", amount = 1, probability = 0.05},
+		{type = "item", name = "lost-scrap-iron", amount = 1, independent_probability = 0.5},
+		{type = "item", name = "lost-scrap-cable", amount = 1, independent_probability = 0.5},
+		{type = "item", name = "depleted-uranium-fuel-cell", amount = 1, independent_probability = 0.2},
+		{type = "item", name = "low-density-structure", amount = 1, independent_probability = 0.05},
 	},
 	enabled = false
 }
@@ -187,15 +187,15 @@ local deadCoreRecycling = {
 local ironRecycling = {
 	type = "recipe",
 	name = "lost-scrap-iron-recycling",
-	category = "recycling",
+	categories = {"recycling"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-d[iron]",
 	icons = recyclingIcon("__lost-technology__/icons/scrap-metal-iron-3.png"),
 	ingredients = {{type = "item", name = "lost-scrap-iron", amount = 1}},
 	results = {
-		{type = "item", name = "iron-plate", amount = 1, probability = 0.5},
-		{type = "item", name = "steel-plate", amount = 1, probability = 0.2},
-		{type = "item", name = "iron-gear-wheel", amount = 1, probability = 0.2}
+		{type = "item", name = "iron-plate", amount = 1, independent_probability = 0.5},
+		{type = "item", name = "steel-plate", amount = 1, independent_probability = 0.2},
+		{type = "item", name = "iron-gear-wheel", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 0.5,
 	enabled = false
@@ -204,14 +204,14 @@ local ironRecycling = {
 local cableRecycling = {
 	type = "recipe",
 	name = "lost-scrap-cable-recycling",
-	category = "recycling",
+	categories = {"recycling"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-d[cable]",
 	icons = recyclingIcon("__lost-technology__/icons/part-cable-solder-2.png"),
 	ingredients = {{type = "item", name = "lost-scrap-cable", amount = 1}},
 	results = {
-		{type = "item", name = "copper-cable", amount = 1, probability = 0.5},
-		{type = "item", name = "plastic-bar", amount = 1, probability = 0.2}
+		{type = "item", name = "copper-cable", amount = 1, independent_probability = 0.5},
+		{type = "item", name = "plastic-bar", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 0.5,
 	enabled = false
@@ -220,15 +220,15 @@ local cableRecycling = {
 local batteryRecycling = {
 	type = "recipe",
 	name = "lost-scrap-battery-recycling",
-	category = "recycling-or-hand-crafting",
+	categories = {"recycling", "crafting"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-d[battery]",
 	icons = recyclingIcon("__lost-technology__/icons/part-electronic-transformer-1.png"),
 	ingredients = {{type = "item", name = "lost-scrap-battery", amount = 1}},
 	results = {
-		{type = "item", name = "copper-plate", amount = 1, probability = 0.6},
-		{type = "item", name = "iron-plate", amount = 1, probability = 0.4},
-		{type = "item", name = "battery", amount = 1, probability = 0.05}
+		{type = "item", name = "copper-plate", amount = 1, independent_probability = 0.6},
+		{type = "item", name = "iron-plate", amount = 1, independent_probability = 0.4},
+		{type = "item", name = "battery", amount = 1, independent_probability = 0.05}
 	},
 	enabled = false
 }
@@ -236,14 +236,14 @@ local batteryRecycling = {
 local earlyIronRecycling = {
 	type = "recipe",
 	name = "lost-scrap-iron-recycling-early",
-	category = "smelting",
+	categories = {"smelting"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-b[iron]",
 	icons = smeltingIcon("__lost-technology__/icons/scrap-metal-iron-3.png", "__base__/graphics/icons/iron-plate.png"),
 	ingredients = {{type = "item", name = "lost-scrap-iron", amount = 1}},
 	results = {
-		{type = "item", name = "iron-plate", amount = 1, probability = 0.5},
-		{type = "item", name = "steel-plate", amount = 1, probability = 0.05}
+		{type = "item", name = "iron-plate", amount = 1, independent_probability = 0.5},
+		{type = "item", name = "steel-plate", amount = 1, independent_probability = 0.05}
 	},
 	energy_required = 2,
 	enabled = false
@@ -252,13 +252,13 @@ local earlyIronRecycling = {
 local earlyCableRecycling = {
 	type = "recipe",
 	name = "lost-scrap-cable-recycling-early",
-	category = "smelting",
+	categories = {"smelting"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-b[cable]",
 	icons = smeltingIcon("__lost-technology__/icons/part-cable-solder-2.png",  "__base__/graphics/icons/copper-cable.png"),
 	ingredients = {{type = "item", name = "lost-scrap-cable", amount = 1}},
 	results = {
-		{type = "item", name = "copper-cable", amount = 1, probability = 0.5}
+		{type = "item", name = "copper-cable", amount = 1, independent_probability = 0.5}
 	},
 	energy_required = 2,
 	enabled = false
@@ -267,13 +267,13 @@ local earlyCableRecycling = {
 local copperSmelting = {
 	type = "recipe",
 	name = "lost-scrap-copper-recycling-early",
-	category = "smelting",
+	categories = {"smelting"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-b[copper]",
 	icons = smeltingIcon("__lost-technology__/icons/scrap-metal-copper-2.png",  "__base__/graphics/icons/copper-plate.png"),
 	ingredients = {{type = "item", name = "lost-scrap-copper", amount = 1}},
 	results = {
-		{type = "item", name = "copper-plate", amount = 1, probability = 0.2}
+		{type = "item", name = "copper-plate", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 2,
 	enabled = false
@@ -282,27 +282,27 @@ local copperSmelting = {
 local copperRecycling = {
 	type = "recipe",
 	name = "lost-scrap-copper-recycling",
-	category = "recycling",
+	categories = {"recycling"},
 	subgroup = "fulgora-processes",
 	order = "a[trash]-d[copper]",
 	icons = recyclingIcon("__lost-technology__/icons/scrap-metal-copper-2.png"),
 	ingredients = {{type = "item", name = "lost-scrap-copper", amount = 1}},
 	results = {
-		{type = "item", name = "copper-cable", amount = 1, probability = 0.1},
-		{type = "item", name = "copper-plate", amount = 1, probability = 0.2}
+		{type = "item", name = "copper-cable", amount = 1, independent_probability = 0.1},
+		{type = "item", name = "copper-plate", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 0.5,
 	enabled = false
 }
 
 local newScrapRecyclingResults = {
-	{type = "item", name = "lost-scrap-iron", amount = 1, probability = 0.22},
-	{type = "item", name = "lost-scrap-cable", amount = 1, probability = 0.12},
-	{type = "item", name = "stone", amount = 1, probability = 0.1},
-	{type = "item", name = "lost-scrap-battery", amount = 1, probability = 0.1},
-	{type = "item", name = "lost-ai-core-dead", amount = 1, probability = 0.049},
-	{type = "item", name = "lost-ai-core", amount = 1, probability = 0.001, show_details_in_recipe_tooltip = false},
-	{type = "item", name = "holmium-ore", amount = 1, probability = 0.01},
+	{type = "item", name = "lost-scrap-iron", amount = 1, independent_probability = 0.22},
+	{type = "item", name = "lost-scrap-cable", amount = 1, independent_probability = 0.12},
+	{type = "item", name = "stone", amount = 1, independent_probability = 0.1},
+	{type = "item", name = "lost-scrap-battery", amount = 1, independent_probability = 0.1},
+	{type = "item", name = "lost-ai-core-dead", amount = 1, independent_probability = 0.049},
+	{type = "item", name = "lost-ai-core", amount = 1, independent_probability = 0.001, show_details_in_recipe_tooltip = false},
+	{type = "item", name = "holmium-ore", amount = 1, independent_probability = 0.01},
 	
 }
 

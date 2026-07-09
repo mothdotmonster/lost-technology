@@ -1,4 +1,8 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.4
+  Compatibility:
+    - Factorio 2.1 support
+---------------------------------------------------------------------------------------------------
 Version: 0.0.3
   Features:
     - Fulgoran cores can now be used to craft Spidertrons, replacing fish.
