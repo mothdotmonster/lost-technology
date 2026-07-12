@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.5
+  Balancing:
+    - Added backup recipes which are enabled if you have APS but not Fulgoran Sludge.
+      Batteries can be cracked open to harvest the yummy sulfuric acid inside.
+      Heavy oil by itself can be crafted into rocket fuel, if you the have time to spare.
+  Compatibility:
+    - Added Fulgoran Sludge Fork as an optional dependency, as the original mod is not 2.1-ready.
+---------------------------------------------------------------------------------------------------
 Version: 0.0.4
   Compatibility:
     - Factorio 2.1 support

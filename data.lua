@@ -366,6 +366,46 @@ table.insert(spidertronEffects, {type = "unlock-recipe", recipe = "lost-spidertr
 
 data.extend{core, deadCore, iron, cable, battery, coreRecycling, deadCoreRecycling, ironRecycling, cableRecycling, batteryRecycling, earlyCableRecycling, earlyIronRecycling, copper, copperSmelting, altSpidertronRecipe, copperRecycling}
 
+-- backup recipes to prevent you from getting entirely trapped if you install APS but not Fulgoran Sludge
+-- this is not the intended play style, but i don't want to add a hard dependency on ANOTHER mod which adds divisive changes...
+local backupSulfuricAcid = {
+	type = "recipe",
+	name = "lost-backup-sulfuric-acid",
+	categories = {"crafting-with-fluid"},
+	subgroup = "fulgora-processes",
+	order = "a[trash]-e[acid]",
+	ingredients = {{type = "item", name = "battery", amount = 1}},
+	results = {
+		{type = "fluid", name = "sulfuric-acid", amount = 20, independent_probability = 0.5},
+		{type = "item", name = "copper-plate", amount = 1, independent_probability = 0.1},
+		{type = "item", name = "iron-plate", amount = 1, independent_probability = 0.1}
+	},
+	main_product = "sulfuric-acid",
+	energy_required = 0.5,
+	enabled = false,
+	icons = iconWithIngredient("__base__/graphics/icons/battery.png", "__base__/graphics/icons/fluid/sulfuric-acid.png")
+}
+
+local backupRocketFuel = {
+	type = "recipe",
+	name = "lost-backup-rocket-fuel",
+	categories = {"crafting-with-fluid"},
+	subgroup = "fulgora-processes",
+	order = "a[trash]-e[fuel]",
+	ingredients = {{type = "fluid", name = "heavy-oil", amount = 100}},
+	results = {
+		{type = "item", name = "rocket-fuel", amount = 1}
+	},
+	energy_required = 30,
+	enabled = false,
+	icons = iconWithIngredient("__base__/graphics/icons/fluid/heavy-oil.png", "__base__/graphics/icons/rocket-fuel.png")
+}
+
 if mods["any-planet-start"] then
 	APS.add_planet{name = "fulgora", filename = "__lost-technology__/aps.lua", technology = "planet-discovery-fulgora"}
+	if not mods["fulgoran-sludge-fork"] or mods["fulgoran-sludge"] then
+		data.extend{backupSulfuricAcid, backupRocketFuel}
+		local utils = require("__any-planet-start__/utils") --[[@as APS.utils]]
+		utils.add_recipes("oil-processing", {"lost-backup-sulfuric-acid", "lost-backup-rocket-fuel"})
+	end
 end
