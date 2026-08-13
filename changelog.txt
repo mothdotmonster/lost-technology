@@ -1,4 +1,8 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.6
+  Bugfixes:
+    - Fulgoran scrap will no longer be returned as a recycling result for vanilla items.
+---------------------------------------------------------------------------------------------------
 Version: 0.0.5
   Balancing:
     - Added backup recipes which are enabled if you have APS but not Fulgoran Sludge.

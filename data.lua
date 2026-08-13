@@ -117,7 +117,8 @@ local cable = {
 	},
 	fuel_value = "2MJ",
 	fuel_category = "chemical",
-	burnt_result = "lost-scrap-copper"
+	burnt_result = "lost-scrap-copper",
+	auto_recycle = false
 }
 -- replaces battery
 local battery = {
@@ -198,7 +199,8 @@ local ironRecycling = {
 		{type = "item", name = "iron-gear-wheel", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 0.5,
-	enabled = false
+	enabled = false,
+	auto_recycle = false
 }
 
 local cableRecycling = {
@@ -214,7 +216,8 @@ local cableRecycling = {
 		{type = "item", name = "plastic-bar", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 0.5,
-	enabled = false
+	enabled = false,
+	auto_recycle = false
 }
 
 local batteryRecycling = {
@@ -230,7 +233,8 @@ local batteryRecycling = {
 		{type = "item", name = "iron-plate", amount = 1, independent_probability = 0.4},
 		{type = "item", name = "battery", amount = 1, independent_probability = 0.05}
 	},
-	enabled = false
+	enabled = false,
+	auto_recycle = false
 }
 
 local earlyIronRecycling = {
@@ -246,7 +250,8 @@ local earlyIronRecycling = {
 		{type = "item", name = "steel-plate", amount = 1, independent_probability = 0.05}
 	},
 	energy_required = 2,
-	enabled = false
+	enabled = false,
+	auto_recycle = false
 }
 
 local earlyCableRecycling = {
@@ -261,7 +266,8 @@ local earlyCableRecycling = {
 		{type = "item", name = "copper-cable", amount = 1, independent_probability = 0.5}
 	},
 	energy_required = 2,
-	enabled = false
+	enabled = false,
+	auto_recycle = false
 }
 
 local copperSmelting = {
@@ -276,7 +282,8 @@ local copperSmelting = {
 		{type = "item", name = "copper-plate", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 2,
-	enabled = false
+	enabled = false,
+	auto_recycle = false
 }
 
 local copperRecycling = {
@@ -292,7 +299,8 @@ local copperRecycling = {
 		{type = "item", name = "copper-plate", amount = 1, independent_probability = 0.2}
 	},
 	energy_required = 0.5,
-	enabled = false
+	enabled = false,
+	auto_recycle = false
 }
 
 local newScrapRecyclingResults = {
@@ -360,6 +368,7 @@ altSpidertronRecipe.ingredients = {
 	}
 }
 altSpidertronRecipe.icons = iconWithIngredient("__lost-technology__/icons/part-electronic-ai-core-dead.png", "__base__/graphics/icons/spidertron.png")
+altSpidertronRecipe.auto_recycle = false
 
 local spidertronEffects = data.raw["technology"]["spidertron"].effects 
 table.insert(spidertronEffects, {type = "unlock-recipe", recipe = "lost-spidertron-with-core"})
@@ -383,7 +392,8 @@ local backupSulfuricAcid = {
 	main_product = "sulfuric-acid",
 	energy_required = 0.5,
 	enabled = false,
-	icons = iconWithIngredient("__base__/graphics/icons/battery.png", "__base__/graphics/icons/fluid/sulfuric-acid.png")
+	icons = iconWithIngredient("__base__/graphics/icons/battery.png", "__base__/graphics/icons/fluid/sulfuric-acid.png"),
+	auto_recycle = false
 }
 
 local backupRocketFuel = {
@@ -398,7 +408,8 @@ local backupRocketFuel = {
 	},
 	energy_required = 30,
 	enabled = false,
-	icons = iconWithIngredient("__base__/graphics/icons/fluid/heavy-oil.png", "__base__/graphics/icons/rocket-fuel.png")
+	icons = iconWithIngredient("__base__/graphics/icons/fluid/heavy-oil.png", "__base__/graphics/icons/rocket-fuel.png"),
+	auto_recycle = false
 }
 
 if mods["any-planet-start"] then
