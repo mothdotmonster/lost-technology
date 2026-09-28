@@ -116,7 +116,7 @@ local cable = {
 		{filename = "__lost-technology__/icons/part-cable-solder-3.png", size = 64, scale = 0.5, mipmap_count = 4}
 	},
 	fuel_value = "2MJ",
-	fuel_category = "chemical",
+	fuel_categories = {"chemical"},
 	burnt_result = "lost-scrap-copper",
 	auto_recycle = false
 }

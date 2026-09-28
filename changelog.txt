@@ -1,4 +1,8 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.7
+  Bugfixes:
+    - Fixed startup crash on 2.1.20
+---------------------------------------------------------------------------------------------------
 Version: 0.0.6
   Bugfixes:
     - Fulgoran scrap will no longer be returned as a recycling result for vanilla items.
